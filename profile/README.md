@@ -6,6 +6,8 @@ Arusaky is an independent team building thoughtful software, exploring new techn
 
 Независимая команда разработчиков. Создаём собственные проекты и развиваем новые идеи.
 
+<p align="center"><a href="https://arusaky.github.io/.github/"><img src="https://img.shields.io/badge/Official_website%20%2F%20%D0%A1%D0%B0%D0%B9%D1%82-c92743?style=for-the-badge" alt="Official website — Официальный сайт Arusaky Studio" /></a></p>
+
 <p align="center"><img src="assets/studio-values.jpg" width="100%" alt="Engineering · Design · Experiments" /></p>
 
 ## Our projects
