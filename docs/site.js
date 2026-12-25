@@ -132,3 +132,104 @@ updateStats();applyFilter();
  }else target.classList.add('living-visible');
  update();
 })();
+
+/* Femboy OS: hand-selected concept screens; independent of the site's theme setting. */
+(() => {
+  const section = document.getElementById('femboy-mockups');
+  if (!section) return;
+  const grid = section.querySelector('.fos-concept-grid');
+  const cards = [...grid.querySelectorAll('.fos-concept')];
+  if (!cards.length) return;
+  const titles = cards.map(c => c.querySelector('h3').textContent);
+  const names = ['Blush','Berry Night','Оформление','Обои','Персонажи','Запуск и управление','Файлы','Заметки и терминал','Музыка','Календарь','Галерея','Браузер'];
+  const groups = [
+    {name:'Рабочий стол',indices:[0,1,5]},
+    {name:'Персонализация',indices:[2,3,4]},
+    {name:'Приложения',indices:[6,7,8,9,10,11]}
+  ];
+  const panel = document.createElement('div');
+  panel.className = 'fos-viewer';
+  const display = document.createElement('div');
+  display.className = 'fos-display';
+  grid.before(panel);
+  panel.append(display);
+  display.append(grid);
+  const nav = document.createElement('div');
+  nav.className = 'fos-view-nav';
+  nav.innerHTML = '<button type="button" class="fos-nav-btn" data-fos-prev aria-label="Предыдущий макет">← <span>Назад</span></button><span class="fos-slide-count" aria-live="polite" aria-atomic="true"></span><button type="button" class="fos-nav-btn" data-fos-next aria-label="Следующий макет"><span>Далее</span> →</button>';
+  display.append(nav);
+  const options = document.createElement('div');
+  options.className = 'fos-options';
+  options.innerHTML = '<h3>Выбрать экран</h3><p>Переключай макеты и изучай детали интерфейса.</p>';
+  panel.append(options);
+  const buttons = [];
+  groups.forEach(group => {
+    const groupRoot = document.createElement('div');
+    groupRoot.className = 'fos-option-group';
+    const label = document.createElement('div');
+    label.className = 'fos-option-label';
+    label.textContent = group.name;
+    groupRoot.append(label);
+    const list = document.createElement('div');
+    list.className = 'fos-option-list';
+    list.setAttribute('role','group');
+    list.setAttribute('aria-label',group.name);
+    groupRoot.append(list);
+    group.indices.forEach(i => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fos-pick';
+      btn.dataset.fosPick = i;
+      btn.setAttribute('aria-pressed','false');
+      btn.setAttribute('aria-label',titles[i]);
+      btn.textContent = names[i];
+      list.append(btn);
+      buttons[i] = btn;
+    });
+    options.append(groupRoot);
+  });
+  let current = 0, pending = 0, serial = 0, animation = null;
+  const count = nav.querySelector('.fos-slide-count');
+  const prev = nav.querySelector('[data-fos-prev]');
+  const next = nav.querySelector('[data-fos-next]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const wrap = i => (i + cards.length) % cards.length;
+  const prepare = i => {
+    const img = cards[wrap(i)].querySelector('img');
+    img.loading = 'eager';
+    return img.decode().catch(() => {});
+  };
+  function render(i, animate) {
+    animation?.cancel();
+    cards.forEach((card,j) => {card.hidden = i !== j;});
+    buttons.forEach((button,j) => button.setAttribute('aria-pressed',String(j===i)));
+    count.textContent = String(i+1).padStart(2,'0') + ' / ' + String(cards.length).padStart(2,'0');
+    count.setAttribute('aria-label', (i+1) + ' из ' + cards.length + ': ' + titles[i]);
+    current = i;
+    if (animate && !motion.matches) {
+      animation = cards[i].animate([{opacity:0.2,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+    // Neighbouring full-size images are decoded before likely next/previous selections.
+    prepare(i+1);
+    prepare(i-1);
+  }
+  async function select(i) {
+    i = wrap(i);
+    pending = i;
+    const token = ++serial;
+    if (i===current) return;
+    await prepare(i);
+    if (token!==serial) return;
+    render(i,true);
+  }
+  buttons.forEach((button,i) => button.addEventListener('click',()=>select(i)));
+  prev.addEventListener('click',()=>select(pending-1));
+  next.addEventListener('click',()=>select(pending+1));
+  panel.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key) || !e.target.closest('button')) return;
+    e.preventDefault();
+    select(pending+(e.key==='ArrowLeft'?-1:1));
+  });
+  panel.classList.add('fos-enhanced');
+  render(0,false);
+})();

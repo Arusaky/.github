@@ -457,3 +457,28 @@ body.hybrid .project .links a:hover{text-decoration:underline;text-underline-off
 .fos-character-section{margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}.fos-character .fos-shot img{aspect-ratio:auto}
 @media(max-width:720px){.fos-concept-section{margin-top:48px}.fos-concept-grid{grid-template-columns:1fr;gap:26px}.fos-concept h3{font-size:17px}.fos-character-section{margin-top:36px}.fos-intro{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.fos-shot img{transition:none}}
+
+/* Femboy concept viewer — no changes to the site navigation or theme controls. */
+.fos-viewer.fos-enhanced{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:28px;align-items:start}
+.fos-enhanced .fos-concept-grid{display:block;min-width:0}
+.fos-enhanced .fos-concept[hidden]{display:none!important}
+.fos-display{min-width:0}.fos-enhanced .fos-shot{border-radius:8px}.fos-enhanced figcaption{min-height:96px;padding:17px 0 12px}
+.fos-enhanced figcaption h3{font-size:clamp(20px,2vw,25px);font-weight:680;line-height:1.2}
+.fos-enhanced figcaption p{font-size:15px;line-height:1.6}
+.fos-view-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.fos-nav-btn{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:8px 14px;min-height:40px;font-size:13px;font-weight:650;transition:background .18s,border-color .18s;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.fos-nav-btn:hover{border-color:#d88dab;background:#c779a416}
+.fos-slide-count{color:var(--muted);font:500 12px/1.5 monospace;letter-spacing:.1em;white-space:nowrap}
+.fos-options{padding:18px 20px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.fos-options h3{margin:0 0 5px;color:var(--fg);font-size:19px;letter-spacing:-.02em}
+.fos-options>p{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+.fos-option-group+.fos-option-group{margin-top:16px}
+.fos-option-label{font-size:11px;color:var(--muted);font-weight:650;margin-bottom:7px;letter-spacing:.06em;text-transform:uppercase}
+.fos-option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fos-pick{font-family:inherit;line-height:1.35;font-size:13px;font-weight:550;min-height:40px;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:8px 9px;transition:background .2s,border-color .2s,color .2s}
+.fos-pick:hover{border-color:#b681a1;background:#c779a416}.fos-pick[aria-pressed="true"]{border-color:#e1a1c5;background:#d88dab29;color:#f5c2df}
+.light .fos-pick[aria-pressed="true"]{border-color:#aa5384;background:#d88dab29;color:#7e315a}
+.fos-pick:focus-visible,.fos-nav-btn:focus-visible{outline:2px solid #d88dab;outline-offset:3px}
+@media(max-width:850px){.fos-viewer.fos-enhanced{grid-template-columns:1fr;gap:18px}.fos-options{padding:15px}.fos-enhanced figcaption{min-height:84px}.fos-option-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:450px){.fos-option-list{grid-template-columns:repeat(2,minmax(0,1fr))}.fos-nav-btn{padding:7px 10px}.fos-enhanced figcaption h3{font-size:19px}.fos-enhanced figcaption p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fos-pick,.fos-nav-btn{transition:none}}
