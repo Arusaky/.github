@@ -440,3 +440,20 @@ body.hybrid .project-top .project-img.di-img{width:100%;height:auto;max-height:n
 body.hybrid .project-top.di .visual-label{display:none}
 body.hybrid .project .links a:not(.di-link):not(.fos-link){color:var(--fg)}
 body.hybrid .project .links a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Femboy OS concept gallery — isolated from the other project pages. */
+.fos-concept-section{margin-top:76px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:82px}
+.fos-concept-section .section-title{margin:8px 0 12px}
+.fos-intro{max-width:76ch;color:var(--muted);margin:0 0 25px;line-height:1.6}
+.fos-concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 26px}
+.fos-concept{margin:0;min-width:0}
+.fos-shot{display:block;position:relative;overflow:hidden;background:var(--card);border-radius:8px;isolation:isolate;text-decoration:none}
+.fos-shot img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:contain;transition:opacity .2s ease}
+.fos-shot:hover img{opacity:.9}.fos-shot:focus-visible{outline:2px solid #d88dab;outline-offset:4px}
+.fos-enlarge{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;background:#1a1725dd;color:#fff;border-radius:4px;font-size:19px;border:1px solid #ffffff35}
+.fos-concept figcaption{display:flex;align-items:flex-start;gap:12px;padding:14px 0 0;line-height:1.45}
+.fos-number{font:600 11px/1.6 monospace;letter-spacing:.07em;color:#e3a9c8;padding-top:3px;white-space:nowrap}.light .fos-number{color:#884363}
+.fos-concept h3{margin:0 0 5px;font-size:18px;font-weight:650;letter-spacing:-.02em;color:var(--fg)}.fos-concept p{font-size:14px;margin:0;color:var(--muted)}
+.fos-character-section{margin-top:50px;padding-top:24px;border-top:1px solid var(--line)}.fos-character .fos-shot img{aspect-ratio:auto}
+@media(max-width:720px){.fos-concept-section{margin-top:48px}.fos-concept-grid{grid-template-columns:1fr;gap:26px}.fos-concept h3{font-size:17px}.fos-character-section{margin-top:36px}.fos-intro{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fos-shot img{transition:none}}
