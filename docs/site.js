@@ -242,6 +242,7 @@ function updateLanguageLinks(){
   document.querySelectorAll('[data-language]').forEach(a=>{
     const url=new URL(a.dataset.language==='en'?'en.html':'index.html',location.href);
     url.searchParams.set('lang',a.dataset.language);
+    url.searchParams.set('v','legal-2');
     url.hash=location.hash;
     a.href=url.href;
   });
