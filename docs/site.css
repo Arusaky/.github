@@ -482,3 +482,12 @@ body.hybrid .project .links a:hover{text-decoration:underline;text-underline-off
 @media(max-width:850px){.fos-viewer.fos-enhanced{grid-template-columns:1fr;gap:18px}.fos-options{padding:15px}.fos-enhanced figcaption{min-height:84px}.fos-option-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:450px){.fos-option-list{grid-template-columns:repeat(2,minmax(0,1fr))}.fos-nav-btn{padding:7px 10px}.fos-enhanced figcaption h3{font-size:19px}.fos-enhanced figcaption p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.fos-pick,.fos-nav-btn{transition:none}}
+
+/* Locale switch follows the existing compact theme control. */
+.language-picker{display:inline-flex;flex:0 0 auto;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:3px;white-space:nowrap;line-height:1}
+.language-picker a{display:flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 5px;text-decoration:none;color:var(--muted);font:600 11px/1 var(--mono);border:1px solid transparent;border-radius:2px;transition:color .18s,border-color .18s,background .18s}
+.language-picker a[aria-current=true]{color:var(--fg);border-color:#ff1747;background:rgba(255,23,71,.08)}
+.language-picker a:hover,.language-picker a:focus-visible{color:var(--fg);border-color:var(--line)}
+@media(min-width:851px){.hybrid .nav .shell{gap:10px}.hybrid .navlinks{gap:11px}.hybrid .navlinks a{font-size:13px}}
+@media(min-width:851px) and (max-width:1080px){.hybrid .nav .shell{gap:7px}.hybrid .navlinks{gap:8px}.hybrid .navlinks a{font-size:11px}.hybrid .nav .brand:after{display:none}.hybrid .nav .btn{font-size:12px;padding-left:9px;padding-right:9px}}
+@media(max-width:850px){.hybrid .language-picker{margin-left:auto;order:2}.hybrid .theme-picker{margin-left:0;order:3}.hybrid .navlinks{order:4}}
