@@ -635,3 +635,13 @@ main:is([data-page=privacy],[data-page=app-privacy],[data-page=terms],[data-page
 .hybrid .nav-recruit .theme-icon{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .hybrid [data-page=join] .join-cta .join-arrow{width:18px;height:18px}
 .hybrid .nav-recruit .navlinks>a,.hybrid .nav-recruit .nav-trigger{line-height:1.2}
+
+/* Match the approved navigation mockup: balanced, readable segmented controls. */
+.hybrid .nav-recruit .language-picker,.hybrid .nav-recruit .theme-picker{padding:3px;gap:3px;border-radius:6px;min-height:35px;box-sizing:border-box}
+.hybrid .nav-recruit .language-picker a,.hybrid .nav-recruit .theme-picker button{min-width:40px;width:40px;height:28px;border-radius:4px}
+.hybrid .nav-recruit .language-picker a{font-family:"DejaVu Sans",Arial,sans-serif;font-size:12px;font-style:normal;font-weight:700;line-height:1;letter-spacing:0;font-variant-numeric:normal}
+.hybrid .nav-recruit .theme-icon{display:block;width:19px;height:19px;flex-shrink:0;pointer-events:none}
+.hybrid .nav-recruit .theme-icon-moon{fill:currentColor;stroke:none}
+.hybrid .nav-recruit .theme-icon-sun{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:1001px) and (max-width:1190px){.hybrid .nav-recruit .language-picker a,.hybrid .nav-recruit .theme-picker button{width:30px;min-width:30px}}
+@media(max-width:460px){.hybrid .nav-recruit .language-picker,.hybrid .nav-recruit .theme-picker{padding:2px;gap:2px;min-height:33px}.hybrid .nav-recruit .language-picker a,.hybrid .nav-recruit .theme-picker button{width:26px;min-width:26px;height:28px}.hybrid .nav-recruit .language-picker a{font-size:11px}.hybrid .nav-recruit .theme-icon{width:17px;height:17px}}
